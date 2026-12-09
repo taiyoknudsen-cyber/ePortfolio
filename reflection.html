@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reflection | Engineering ePortfolio</title>
+<meta name="claude:search" content="Reflection page of an engineering ePortfolio: a short video reflection on the APSC 169 Bokashi press project using What, So What, Now What and Information Gap, with the written script as a transcript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF2F9; --card:#FBFCFE; --ink:#1B2B45; --muted:#52627C; --line:#C5D3E8; --grid:rgba(47,95,158,.08);
+  --accent:#B8482E; --accent-soft:#F6E2DB; --teal:#2F5F9E; --teal-soft:#DCE7F6; --amber-soft:#F5EBD3;
+  --display:'Fraunces','Georgia',serif; --body:'IBM Plex Sans','Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1A2E; --card:#16243D; --ink:#E7EEF9; --muted:#9FB2D0; --line:#2A3C5C; --grid:rgba(134,180,240,.07);
+  --accent:#FF9A7A; --accent-soft:#3A2420; --teal:#86B4F0; --teal-soft:#1A2F52; --amber-soft:#3A3014; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0F1A2E; --card:#16243D; --ink:#E7EEF9; --muted:#9FB2D0; --line:#2A3C5C; --grid:rgba(134,180,240,.07);
+  --accent:#FF9A7A; --accent-soft:#3A2420; --teal:#86B4F0; --teal-soft:#1A2F52; --amber-soft:#3A3014; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:400 17px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:68ch}
+img,video{max-width:100%;display:block}
+a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topnav .wrap{display:flex;gap:22px;align-items:center;height:52px;font:500 14px var(--mono)}
+.topnav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.topnav a:hover,.topnav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.topnav .brand{margin-right:auto;font-family:var(--display);font-weight:700;color:var(--ink);font-size:16px}
+</style>
+<nav class="topnav" aria-label="Portfolio"><div class="wrap"><span class="brand">Taiyo Knudsen</span><a href="about.html">About me</a><a href="index.html">Project</a><a href="reflection.html" aria-current="page">Reflection</a></div></nav>
+<style>
+/* editorial layout */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.about{grid-template-columns:minmax(0,1fr) 340px}
+.about .photo{order:2}
+section{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:40px;align-items:start}
+section>*{grid-column:2;min-width:0}
+section>h2{grid-column:1;grid-row:1 / span 30;position:sticky;top:76px;margin:0}
+@media (max-width:900px){.about{grid-template-columns:1fr}.about .photo{order:0}section{display:block}section>h2{position:static;margin-bottom:14px}}
+</style>
+<style>
+.intro{padding:56px 0 40px;border-bottom:2px solid var(--ink)}
+.intro h1{font-size:clamp(38px,6.5vw,64px)}
+.eyebrow{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.slot{margin-top:28px;border:2px dashed var(--line);border-radius:12px;background:var(--card);padding:48px 24px;text-align:center;color:var(--muted);font:400 15px var(--mono)}
+.q{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block;margin:0 0 8px}
+footer{padding:36px 0 56px;color:var(--muted);font:400 13px var(--mono)}
+</style>
+<div class="wrap">
+<div class="intro">
+  <div class="eyebrow">Reflection · APSC 169 · Team L2K 06</div>
+  <h1>What building a Bokashi press taught me</h1>
+  <p style="margin-top:18px;font-size:19px">A short video reflection on the project, organised as What? / So what? / Now what? / Information gap. The written script is below as a transcript.</p>
+  <div class="slot" role="note">Reflection video goes here <span class="fi">[upload the recording, then replace this box with the video player]</span></div>
+</div>
+
+<section><h2>What?</h2>
+  <div>
+  <span class="q">What happened</span>
+  <p>Hi, I'm Taiyo Knudsen. This term my team, Team L2K 06, the Dumpbusters, designed and built a press that squeezes the air out of a food-scrap container so Bokashi fermentation works for busy kitchens. We generated 20 ideas, scored the best 8 in a decision matrix, and Bokashi came out first at 77.5 out of 100. We then went through three prototypes, from a sketch to CAD to a 3D-printed, Arduino-controlled build.</p>
+  <p>My part was mainly research, implementation and designing graphics and diagrams. I built the work breakdown structure for Report 2 and the causal loop diagram for Report 5. In testing, the press ran about 50 cycles with no signs of error and cut the container from 6.8 centimetres to about 3.2.</p>
+  </div></section>
+
+<section><h2>So what?</h2>
+  <div>
+  <span class="q">What it meant and what I learned</span>
+  <p>The results taught me to check my assumptions against evidence. From the sketch we estimated a 30 to 35 percent height reduction, but the prototype achieved about 53 percent. We also expected a 25 second cycle, but it took 10 to 15 seconds, because the container only needed 36 millimetres of travel, not the full 100.</p>
+  <p>The systems analysis changed how I think about engineering. In the causal loop diagram, I could see how things like adoption, overload and wear feed back on each other, and how a requirement like CSA certification, about 16 weeks, can control the whole schedule. A good design is not only a mechanism that works. It also has to meet regulations, cost and people's needs.</p>
+  <p><span class="fi">[Add one honest challenge or moment that stood out for you, such as a disagreement, a mistake, or something that surprised you, and what you did about it.]</span></p>
+  </div></section>
+
+<section><h2>Now what?</h2>
+  <div>
+  <span class="q">What happens next</span>
+  <p>For the project, the next steps are a two-week fermentation trial with real scraps, safety upgrades such as limit switches, an emergency stop and CSA-certified electronics, and then a pilot with restaurants.</p>
+  <p>For me, I plan to go into civil engineering, with a focus on sustainable cities, zero-emission buildings and lower-emission concrete. I will take three habits with me: test assumptions early, think about regulations from the start, and look at the whole system before I fix one part of it. Gymnastics taught me discipline, and this project showed me how to apply it to a team goal.</p>
+  </div></section>
+
+<section><h2>Information gap</h2>
+  <div>
+  <span class="q">What we still do not know</span>
+  <p>Our test used a sponge, not real scraps, so we still do not know whether pressing with the machine gives good fermentation, or whether odour stays low at 3 metres. We also do not know how the printed parts hold up past 50 cycles, what the true cost and payback are, or whether restaurants would adopt it.</p>
+  <p>Personally, I want to learn how emissions are measured for buildings and concrete, so I can judge sustainable designs with numbers instead of assumptions. <span class="fi">[Change this to the gap that matters most to you.]</span></p>
+  </div></section>
+</div>
+<footer><div class="wrap">Team L2K 06 · APSC 169 · UBC Okanagan</div></footer>
+</body>
+</html>

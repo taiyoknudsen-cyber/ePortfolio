@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bokashi Press Project Entry</title>
+<meta name="claude:search" content="A single-page engineering ePortfolio project entry about a mechanized Bokashi food-waste fermentation press built by a student team. It tells the design story from 20 ideas to one concept, then sketch, CAD with FEA and a 3D-printed Arduino-controlled prototype, with the team video, captions, a decision-matrix ranking, test results, a risk matrix and an implementation plan. Styled like an engineering notebook with a light and dark theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF2F9; --card:#FBFCFE; --ink:#1B2B45; --muted:#52627C; --line:#C5D3E8; --grid:rgba(47,95,158,.08);
+  --accent:#B8482E; --accent-soft:#F6E2DB; --teal:#2F5F9E; --teal-soft:#DCE7F6; --amber-soft:#F5EBD3;
+  --display:'Fraunces','Georgia',serif; --body:'IBM Plex Sans','Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1A2E; --card:#16243D; --ink:#E7EEF9; --muted:#9FB2D0; --line:#2A3C5C; --grid:rgba(134,180,240,.07);
+  --accent:#FF9A7A; --accent-soft:#3A2420; --teal:#86B4F0; --teal-soft:#1A2F52; --amber-soft:#3A3014; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0F1A2E; --card:#16243D; --ink:#E7EEF9; --muted:#9FB2D0; --line:#2A3C5C; --grid:rgba(134,180,240,.07);
+  --accent:#FF9A7A; --accent-soft:#3A2420; --teal:#86B4F0; --teal-soft:#1A2F52; --amber-soft:#3A3014; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:400 17px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:68ch}
+img,video{max-width:100%;display:block}
+a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topnav .wrap{display:flex;gap:22px;align-items:center;height:52px;font:500 14px var(--mono)}
+.topnav a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.topnav a:hover,.topnav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
+.topnav .brand{margin-right:auto;font-family:var(--display);font-weight:700;color:var(--ink);font-size:16px}
+</style>
+<nav class="topnav" aria-label="Portfolio"><div class="wrap"><span class="brand">Taiyo Knudsen</span><a href="about.html">About me</a><a href="index.html" aria-current="page">Project</a><a href="reflection.html">Reflection</a></div></nav>
+
+<style>
+/* editorial layout */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:48px;align-items:start}
+.hero .wrap>*{grid-column:1}
+.hero .wrap>.vid{grid-column:2;grid-row:1 / span 6;margin-top:6px;max-width:none}
+section>.wrap{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:40px;row-gap:0;align-items:start}
+section>.wrap>*{grid-column:2;min-width:0}
+section>.wrap>.num{grid-column:1;grid-row:1 / span 30;position:sticky;top:76px;margin:0}
+.num b{display:block;font:500 72px/1 var(--display);color:var(--teal);letter-spacing:-.02em;margin-bottom:10px}
+@media (max-width:900px){
+ .hero .wrap{display:block}.hero .wrap>.vid{margin-top:32px}
+ section>.wrap{display:block}section>.wrap>.num{position:static}.num b{font-size:48px}
+}
+</style>
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 40px;border-bottom:2px solid var(--ink)}
+.eyebrow{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6.5vw,68px);font-weight:500;max-width:17ch}
+.hero .lede{font-size:20px;margin-top:20px;max-width:60ch}
+.meta{font:400 13px/1.7 var(--mono);color:var(--muted);margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:130px}
+.chip b{display:block;font:700 28px var(--display);color:var(--teal)}
+.chip span{font:400 13px var(--mono);color:var(--muted)}
+.vid{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:880px}
+.vid video{width:100%;border-radius:6px;background:#000}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Engineering design project · APSC 169 · Team L2K 06 (Dumpbusters)</div>
+  <h1>A press that makes Bokashi composting work for busy kitchens</h1>
+  <p class="lede">Restaurants in Kelowna need to divert food scraps from landfill. We designed and built a prototype that squeezes the air out of a food-scrap container so the scraps ferment instead of rot.</p>
+  <div class="meta">Evan Lam · Caelan McPherson · Taiyo Knudsen · Caua Saldanha Genero · Christian Jagodics<br>UBC Okanagan · Kelowna, BC · Sketch → CAD → 3D-printed prototype</div>
+  <div class="chips">
+    <div class="chip"><b>20</b><span>ideas generated</span></div>
+    <div class="chip"><b>8</b><span>passed screening</span></div>
+    <div class="chip"><b>3</b><span>prototypes built</span></div>
+    <div class="chip"><b>12</b><span>risks rated and mitigated</span></div>
+  </div>
+  <div class="vid">
+    <video controls preload="metadata" playsinline poster="demo-poster.jpg" aria-label="Team video about the Bokashi press project"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video.</video>
+    <p class="figcap" style="margin:10px 6px 4px"><strong>Video.</strong> The team explains the problem, the design process and the working prototype, including a live demo of the plate compressing a container. Runs about 4 minutes 20 seconds.</p>
+  </div>
+</div></header>
+
+<style>
+section{padding:56px 0;border-top:2px solid var(--ink)}
+section h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.num{font:500 13px var(--mono);color:var(--accent);display:block;margin-bottom:8px}
+.plain,.eng{border-radius:12px;padding:18px 20px;margin:18px 0}
+.plain{background:var(--teal-soft)}
+.eng{background:var(--card);border:1px solid var(--line)}
+.tag{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.plain .tag{color:var(--teal)} .eng .tag{color:var(--accent)}
+.plain p:last-child,.eng p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+caption{caption-side:top;text-align:left;font:500 13px var(--mono);color:var(--muted);padding-bottom:8px}
+.figcap{font:400 14px/1.5 var(--body);color:var(--muted);margin-top:10px;max-width:70ch}
+.figcap strong{font-family:var(--mono);font-weight:500;color:var(--ink)}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>01</b>Problem and goals</span>
+  <h2>Why this project exists</h2>
+  <div class="plain"><span class="tag">In plain terms</span>
+    <p>Kelowna has no dedicated place for commercial food scraps, so they go to Glenmore Landfill and make methane, a strong greenhouse gas. Bokashi fermentation pre-treats scraps, including meat and dairy, without electricity. Its weak point is that people must press the air out by hand, and when they don't, scraps rot and smell. Our goal was to make that step automatic and consistent for a commercial kitchen.</p></div>
+  <div class="eng"><span class="tag">Engineering view</span>
+    <div class="scroll"><table>
+      <caption>Table 1. Design specifications the solution had to meet</caption>
+      <tr><th>#</th><th>Specification</th></tr>
+      <tr><td>1</td><td>Diverts at least 25% of a site's organic waste by mass from landfill (reference site: about 100 kg of food waste per day)</td></tr>
+      <tr><td>2</td><td>Complies with BC's Organic Matter Recycling Regulation (OMRR) and applicable fire and electrical codes (CSA for powered units)</td></tr>
+      <tr><td>3</td><td>Lifecycle cost below current hauling and disposal cost, or payback within 5 years</td></tr>
+      <tr><td>4</td><td>No odour detectable beyond 3 m; noise within Kelowna's bylaw limits</td></tr>
+      <tr><td>5</td><td>Climate tolerance (temperature and humidity changes)</td></tr>
+      <tr><td>6</td><td>Greenhouse gas reduction</td></tr>
+    </table></div></div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(150px,230px) 1fr 52px;align-items:center;gap:12px;font-size:15px}
+.track{background:var(--line);border-radius:4px;height:14px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:4px}
+.bar.top .fill{background:var(--accent)}
+.bar b{font:500 14px var(--mono);text-align:right}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}.bar{grid-template-columns:1fr 52px}.bar .track{grid-column:1/-1;order:3}}
+.why{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.why h3{font-size:18px;margin-bottom:8px}
+.why ul{margin:0;padding-left:20px}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>02</b>Choosing a concept</span>
+  <h2>From 20 ideas to one</h2>
+  <div class="plain"><span class="tag">In plain terms</span>
+    <p>We brainstormed and used C-Sketch to produce 20 ideas, from biogas generators to composting worms to a compost-delivering robot. Each was checked against the six specifications, and eight passed. Those eight were scored on what matters most: safety first, then cost, nuisance (smell and noise), greenhouse gas reduction, upkeep and ease of use.</p></div>
+  <div class="two">
+    <div>
+      <div class="bars" role="list" aria-label="Weighted decision matrix scores out of 100">
+        <div class="bar top" role="listitem"><span>Bokashi fermentation</span><div class="track"><div class="fill" style="width:77.5%"></div></div><b>77.5</b></div>
+        <div class="bar" role="listitem"><span>Vermicomposting</span><div class="track"><div class="fill" style="width:65%"></div></div><b>65.0</b></div>
+        <div class="bar" role="listitem"><span>Aerobic compost digester</span><div class="track"><div class="fill" style="width:63.5%"></div></div><b>63.5</b></div>
+        <div class="bar" role="listitem"><span>Rotary drum composter</span><div class="track"><div class="fill" style="width:61.2%"></div></div><b>61.2</b></div>
+        <div class="bar" role="listitem"><span>Digester + thermoelectric</span><div class="track"><div class="fill" style="width:60.5%"></div></div><b>60.5</b></div>
+        <div class="bar" role="listitem"><span>On-site dehydrator</span><div class="track"><div class="fill" style="width:57.45%"></div></div><b>57.5</b></div>
+        <div class="bar" role="listitem"><span>Digester + space heater</span><div class="track"><div class="fill" style="width:56.55%"></div></div><b>56.6</b></div>
+        <div class="bar" role="listitem"><span>Anaerobic CHP</span><div class="track"><div class="fill" style="width:26.7%"></div></div><b>26.7</b></div>
+      </div>
+      <p class="figcap"><strong>Figure 1.</strong> Weighted decision matrix scores out of 100. Weights: safety 0.25; cost, nuisance control and GHG reduction 0.15 each; maintenance and user friendliness 0.10 each; unit size and capacity 0.05 each. Bokashi stayed first (74.4) when we moved 0.05 of weight from safety to GHG reduction.</p>
+    </div>
+    <div class="why"><h3>Why Bokashi ranked first</h3>
+      <ul>
+        <li>No heat or flammable gas to handle, unlike the anaerobic biogas units, which earned the lowest safety score.</li>
+        <li>Accepts meat and dairy, which many composting methods cannot.</li>
+        <li>Sealed containers limit odour and the process is quiet.</li>
+        <li>Its weak point, manual handling, is a mechanical problem we could solve, so it was a strong candidate for automation.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.proto{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin:32px 0}
+.proto.flip{grid-template-columns:1fr 1.1fr}
+.proto.flip .shot{order:2}
+@media (max-width:820px){.proto,.proto.flip{grid-template-columns:1fr}.proto.flip .shot{order:0}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0}
+.shot img{border-radius:6px;width:100%;height:auto}
+.stage{font:500 13px var(--mono);color:var(--accent)}
+.proto h3{font-size:24px;margin:4px 0 10px}
+.learn{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:12px 0 0;font-size:15px;max-width:60ch}
+.learn b{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);display:block}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>03</b>How the design evolved</span>
+  <h2>Three prototypes, each fixing the last</h2>
+  <p>Each version answered a problem found in the one before it.</p>
+
+  <div class="proto">
+    <figure class="shot"><img src="sketch.png" alt="Hand-drawn sketch of the first Bokashi design showing the uncompressed and compressed states" width="880" height="660">
+      <figcaption class="figcap"><strong>Figure 2.</strong> Prototype 1, concept sketch. Left: stacked pull-out trays inside a sealed container with the plate raised. Right: actuators lower the plate, forcing air out through a one-way valve with an air filter while leachate drains to a tank.</figcaption></figure>
+    <div><div class="stage">PROTOTYPE 1 · SKETCH · VIRTUAL</div><h3>Prove the idea on paper</h3>
+      <p>A sketch is quick and free, so we used it to test the operating idea: load, compress, seal, ferment, drain, unload. Comparing the two views gave an estimated 30 to 35% height reduction when compressed. The built prototype did better: about 53% in testing (Table 2).</p>
+      <div class="learn"><b>Limit</b>No dimensions, no chosen materials, no actuator force and no feasibility check.</div></div>
+  </div>
+
+  <div class="proto flip">
+    <figure class="shot"><img src="cad.png" alt="CAD render of the second prototype with a red frame, truss tower, guide posts and a yellow container" width="804" height="447">
+      <figcaption class="figcap"><strong>Figure 3.</strong> Prototype 2, Fusion 360 CAD model. A truss-reinforced tower carries the actuators, four corner posts keep the plate level, and a single compressible container (yellow) sits between the plates.</figcaption></figure>
+    <div><div class="stage">PROTOTYPE 2 · CAD + FEA · VIRTUAL</div><h3>Give it real shape and strength</h3>
+      <p>We chose 12 V linear actuators rated 200 N each with a 100 mm stroke, modelled every part with dimensions, and added grooves in the plates to hold the container in place. Static finite element analysis (FEA) fixed the base and loaded each actuator at 200 N, 400 N in total. Safety factors stayed well within the material limits, with only a mild stress concentration at the 90-degree bend of the top bracket.</p>
+      <div class="learn"><b>Change from P1</b>Guided plate, rigid truss tower, one removable container instead of stacked trays, and printed PETG parts.</div>
+      <div class="learn"><b>Still unknown</b>Whether 200 N per actuator is enough for a full load, and how the unit is controlled.</div></div>
+  </div>
+
+  <div class="proto">
+    <figure class="shot"><img src="prototype.jpg" alt="Photo of the 3D-printed red prototype beside a clear Arduino control box, a power supply and collapsible silicone containers" width="1999" height="1254">
+      <figcaption class="figcap"><strong>Figure 4.</strong> Prototype 3, physical build. A 3D-printed PETG frame with two linear actuators, a collapsible silicone container (a sponge stands in for scraps), an Arduino control box and a DC power supply.</figcaption></figure>
+    <div><div class="stage">PROTOTYPE 3 · PHYSICAL + VIRTUAL</div><h3>Build it and run it</h3>
+      <p>We printed the frame and added an Arduino Nano, a relay module and two push buttons. The plate moves only while a button is held down, which limits pinch-point risk. This was the first version we could test under real load.</p>
+      <div class="learn"><b>Change from P2</b>A working, controllable machine instead of a model.</div>
+      <div class="learn"><b>Dropped on the way</b>The valve and leachate tank from the sketch, which are the main gaps for the next version.</div></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0;counter-reset:s;padding:0;list-style:none}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;counter-increment:s;font-size:15px}
+.steps li::before{content:"0" counter(s);font:500 13px var(--mono);color:var(--accent);display:block;margin-bottom:6px}
+.steps b{display:block;font:700 17px var(--display);margin-bottom:4px}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>04</b>How it works</span>
+  <h2>Load, press, ferment, hand off</h2>
+  <ol class="steps">
+    <li><b>Load</b>Staff layer food scraps and inoculated bran into the collapsible container.</li>
+    <li><b>Press</b>Two actuators lower the plate and squeeze the air out of the container.</li>
+    <li><b>Ferment</b>The sealed contents ferment for about two weeks.</li>
+    <li><b>Hand off</b>The fermented material is buried or composted to finish breaking down.</li>
+  </ol>
+  <div class="eng"><span class="tag">Engineering view</span>
+    <p>An Arduino Nano reads two buttons (pins 3 and 4, internal pull-ups) and drives a two-channel, active-LOW relay module (pins 9 and 10). Each relay powers one actuator direction only while its button is held, and the pins are set to OFF before becoming outputs so nothing moves at power-up.</p>
+    <p>Why it matters: standard Bokashi relies on a person pressing each layer by hand. The actuators remove air the same way every time, which should reduce failed batches.</p></div>
+</div></section>
+
+<style>
+.slot{border:2px dashed var(--accent);border-radius:12px;background:var(--accent-soft);padding:20px;text-align:center;margin:20px 0}
+.slot b{display:block;font:700 17px var(--display);margin-bottom:4px}
+.slot span{font-size:14px;color:var(--muted)}
+.todo{font:500 13px var(--mono);color:var(--accent);background:var(--accent-soft);border:1px dashed var(--accent);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.status{font:500 12px var(--mono);padding:3px 8px;border-radius:4px;white-space:nowrap;display:inline-block}
+.s-part{background:var(--amber-soft)} .s-no{background:var(--accent-soft)} .s-na{background:var(--line)} .s-ok{background:var(--teal-soft)}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>05</b>Testing</span>
+  <h2>Does the mechanism actually work?</h2>
+  <div class="plain"><span class="tag">In plain terms</span>
+    <p>The riskiest idea in our design is that a machine can press the air out of the container well enough for scraps to ferment properly. Before testing fermentation, we tested the machine itself: does the plate go down level, squeeze the container, return, and stop when a button is released? It did. The test used a sponge instead of real scraps, so it proves the mechanism, not the full Bokashi process.</p></div>
+
+  <div class="eng"><span class="tag">Engineering view</span>
+    <div class="scroll"><table>
+      <caption>Table 2. Compression test with a sponge stand-in load</caption>
+      <tr><th>Check</th><th>Result</th></tr>
+      <tr><td>Plate stayed level on the four guide posts</td><td><span class="status s-ok">Yes</span></td></tr>
+      <tr><td>Both actuators moved together and stopped when the button was released</td><td><span class="status s-ok">Yes</span></td></tr>
+      <tr><td>Container compressed and recovered its shape</td><td><span class="status s-ok">Yes, easily</span></td></tr>
+      <tr><td>Cycles completed without failure</td><td>About 50 cycles, no signs of error</td></tr>
+      <tr><td>Container height, uncompressed to compressed</td><td>68 mm to about 32 mm (about 53% reduction, 36 mm of travel)</td></tr>
+      <tr><td>Compression time per cycle</td><td>About 10 to 15 s</td></tr>
+    </table></div>
+    <p class="figcap" style="margin-top:12px">The actuators move at 4 mm/s, so 36 mm of travel takes about 9 s, and 10 to 15 s is consistent with that. Our earlier 25 s estimate assumed the full 100 mm stroke. Test load: a sponge in the container, not real scraps.</p></div>
+
+  <div class="eng"><span class="tag">Engineering view</span>
+    <div class="scroll"><table>
+      <caption>Table 3. Prototype against the design specifications</caption>
+      <tr><th>Specification</th><th>Status</th><th>Why</th></tr>
+      <tr><td>25% diversion</td><td><span class="status s-part">Partially met</span></td><td>One container tested with a sponge, so no diversion mass was measured.</td></tr>
+      <tr><td>OMRR, fire and electrical codes</td><td><span class="status s-part">Partially met</span></td><td>No flammable gas, but the hobby-grade electronics are not CSA-certified.</td></tr>
+      <tr><td>Lifecycle cost and payback</td><td><span class="status s-na">Not evaluated</span></td><td>Cost model still to be built.</td></tr>
+      <tr><td>Odour at 3 m, noise</td><td><span class="status s-no">Not tested</span></td><td>No real scraps, bran, valve or filter in this test.</td></tr>
+      <tr><td>Climate tolerance</td><td><span class="status s-part">Partially met</span></td><td>Designed for indoor use, not tested across temperatures.</td></tr>
+      <tr><td>GHG reduction</td><td><span class="status s-part">Partially met</span></td><td>Fermenting avoids landfill methane, but this was not measured.</td></tr>
+    </table></div>
+    <p class="figcap" style="margin-top:12px">Honest takeaway: the prototype proves the compression mechanism, not the full Bokashi process. A two-week fermentation trial with real scraps and an odour check is the next test.</p></div>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.risk{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:28px repeat(5,1fr);grid-auto-rows:minmax(54px,auto);gap:3px;font-size:12px}
+.cell{border-radius:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;justify-content:center;padding:3px}
+.lo{background:var(--teal-soft)} .md{background:var(--amber-soft)} .hi{background:var(--accent-soft)}
+.cell i{font:500 11px var(--mono);font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
+.ax{font:500 11px var(--mono);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.mit{display:grid;gap:12px}
+.mit div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.mit b{font:700 16px var(--display);display:block;margin-bottom:2px}
+.mit span{font:500 12px var(--mono);color:var(--accent)}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>06</b>Risks</span>
+  <h2>What could go wrong, and what we would change</h2>
+  <p>We rated 12 risks across technical, environmental, user and economic categories on probability and impact (1 to 5). Anything scoring 12 or more is a major risk.</p>
+  <div class="risk">
+    <div>
+      <div class="grid" id="matrix" role="img" aria-label="Probability and impact matrix of twelve risks"></div>
+      <p class="figcap"><strong>Figure 5.</strong> Probability–impact matrix. T = technical, E = environmental, U = user and operational, C = cost and implementation. Red cells are major risks.</p>
+    </div>
+    <div class="mit">
+      <div><span>C1 · SCORE 16</span><b>Poor scalability</b>Each container needs its own actuator pair. Redesign so one press serves several containers.</div>
+      <div><span>U1 · SCORE 15</span><b>Limb crushing</b>Add a guard, an emergency stop, force limiting and a both-buttons lockout.</div>
+      <div><span>T1 · SCORE 12</span><b>Bins crushed by actuators</b>Add limit switches or mechanical stops at the target compressed height.</div>
+      <div><span>T2 · SCORE 12</span><b>Short circuit from leachate</b>Route leachate away from electronics, use IP-rated enclosures and add a GFCI.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0;padding:0;list-style:none}
+@media (max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.phases{grid-template-columns:1fr}}
+.phases li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
+.phases li.crit{border-top-color:var(--teal)}
+.phases b{display:block;font:700 16px var(--display);margin-bottom:2px}
+.phases span{font:500 12px var(--mono);color:var(--muted);display:block;margin-bottom:6px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+@media (max-width:820px){.trio{grid-template-columns:1fr}}
+.trio div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.trio b{display:block;font:700 18px var(--display);margin-bottom:6px}
+.trio ul{margin:0;padding-left:18px}
+</style>
+<section><div class="wrap">
+  <span class="num"><b>07</b>Beyond the prototype</span>
+  <h2>Taking it to Kelowna kitchens</h2>
+  <div class="plain"><span class="tag">In plain terms</span>
+    <p>A prototype is only the first step. Our plan covers a 54-week rollout, from a certifiable design to a pilot in five restaurants and then 20 more. The longest wait is electrical certification, so the plan books lab time early.</p></div>
+  <ol class="phases">
+    <li><span>JAN – APR 2027</span><b>Certifiable design</b>Add interlock, limit switches, e-stop, valve and drain. Swap in CSA-ready electronics.</li>
+    <li class="crit"><span>FEB – JUL 2027</span><b>Build and certify</b>Three full-size units, noise check, and CSA testing or a field evaluation.</li>
+    <li><span>MAR – AUG 2027</span><b>Partners and sites</b>City MOU, OMRR answer, output partners, and 5 pilot restaurants.</li>
+    <li class="crit"><span>AUG – NOV 2027</span><b>Pilot</b>Six two-week cycles per site, daily mass logs, weekly odour checks, then a go or no-go.</li>
+    <li><span>NOV 2027 – JAN 2028</span><b>Wave 2</b>Install and train 20 more restaurants, for 25 sites.</li>
+  </ol>
+  <p class="figcap"><strong>Figure 6.</strong> Implementation phases from the 54-week Gantt chart. Teal marks phases on the critical path. Replacing full CSA certification with a 4-week field evaluation would cut the rollout to 42 weeks.</p>
+
+  <div class="trio">
+    <div><b>System behaviour</b><ul>
+      <li>19 variables and six feedback loops.</li>
+      <li>Growth loop: more units save more hauling cost and attract more adopters.</li>
+      <li>Limits: unit cost, the two-week fermentation cycle, seal wear and leachate damage.</li></ul></div>
+    <div><b>Material choices</b><ul>
+      <li>ABS plates: lowest cost ($2.84 CAD/kg) and CO₂ (2.69 kg/kg) of the options compared.</li>
+      <li>Stainless steel guide rails for stiffness and durability.</li>
+      <li>50 to 100 W brushed actuator motor: enough power with the lowest impact.</li></ul></div>
+    <div><b>Biggest schedule risk</b><ul>
+      <li>CSA certification takes 16 of the 54 weeks.</li>
+      <li>Mitigation: book lab time early and use a field evaluation for pilot units.</li>
+      <li>The pilot covers late summer, so winter performance is first seen in wave 2.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media (max-width:820px){.next{grid-template-columns:1fr}}
+.next div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:16px;font-size:15px}
+.next b{display:block;font:700 18px var(--display);margin-bottom:6px}
+.next ul{margin:0;padding-left:18px}
+footer{padding:36px 0 56px;color:var(--muted);font:400 13px var(--mono)}
+</style>
+<section style="border-bottom:0"><div class="wrap">
+  <span class="num"><b>08</b>Next steps</span>
+  <h2>What comes next</h2>
+  <div class="next">
+    <div><b>Prove fermentation</b><ul><li>Two-week trial with real scraps and bran</li><li>One batch pressed by hand, one by the unit</li><li>Odour check at 0.5, 1, 2 and 3 m</li></ul></div>
+    <div><b>Make it safe</b><ul><li>One-way valve with air filter, lid gasket, leachate drain</li><li>Limit switches, guard, emergency stop, both-buttons lockout</li><li>CSA-certified electronics</li></ul></div>
+    <div><b>Make it scale</b><ul><li>One press serving several containers</li><li>Cost and payback model against hauling fees</li><li>Fatigue test on printed parts, noise in dB(A)</li></ul></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Team L2K 06 · APSC 169 · UBC Okanagan · Cost, scale and schedule figures are team estimates and need validation.</div></footer>
+
+<script>
+(function(){
+  var risks=[["T1",3,4],["T2",4,3],["T3",3,2],["E1",3,3],["E2",3,3],["E3",3,3],["U1",5,3],["U2",2,4],["U3",2,3],["C1",4,4],["C2",3,3],["C3",2,3]];
+  var g=document.getElementById("matrix");
+  var html="";
+  for(var p=5;p>=1;p--){
+    html+='<div class="ax">'+p+'</div>';
+    for(var i=1;i<=5;i++){
+      var s=p*i,cls=s>=12?"hi":(s>=6?"md":"lo");
+      var items=risks.filter(function(r){return r[1]===i&&r[2]===p}).map(function(r){return "<i>"+r[0]+"</i>"}).join("");
+      html+='<div class="cell '+cls+'">'+items+'</div>';
+    }
+  }
+  html+='<div class="ax"></div>';
+  for(var k=1;k<=5;k++){html+='<div class="ax">'+k+'</div>';}
+  html+='<div class="ax"></div><div class="ax" style="grid-column:span 5">Impact (1 to 5), rows show probability (1 to 5)</div>';
+  g.innerHTML=html;
+})();
+</script>
+</body>
+</html>
